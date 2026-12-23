@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>탑플라워</title>
+  <style>
+    /*
+      1. Deep Botanical Atelier (#12251B) — dark emerald velvet & brushed antique champagne gold (#C9A86A) with warm museum-grade ivory paper (#F7F2E9) and editorial serif typography (Bodoni Moda + Hahmlet).
+      2. Sunlit Greenhouse Glasshouse — pale sage mist (#E6EDE8) with terracotta pots and brass plaques.
+      3. Ceremonial Ribbon Board — deep charcoal slate (#1F2224) with crisp white silk calla-lily borders and silver foil lettering.
+
+      Chosen: #1 (Deep Botanical Atelier #12251B). Upgraded with editorial Bodoni Moda + Hahmlet typography, double-hairline champagne-gold framing, bespoke botanical SVG emblems for bouquets & wreaths, and refined spacing for a luxury florist presence.
+    */
+
+    :root {
+      --bg-deep: #0D1C14;
+      --bg-atelier: #12251B;
+      --bg-card-dark: #183024;
+      --ivory: #F7F2E9;
+      --ivory-warm: #EFE7D8;
+      --ink-dark: #16221B;
+      --ink-muted: #526158;
+      --gold: #C9A86A;
+      --gold-bright: #E2C78E;
+      --gold-line: rgba(201, 168, 106, 0.34);
+      --gold-line-soft: rgba(201, 168, 106, 0.18);
+      --text-ivory: #F7F2E9;
+      --text-sage: #C3D0C7;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-atelier);
+      color: var(--text-ivory);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(201, 168, 106, 0.14), transparent 52%),
+        radial-gradient(circle at 12% 85%, rgba(201, 168, 106, 0.08), transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-atelier) 100%);
+      padding: 44px 0 40px;
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 740px) {
+      .hero {
+        padding: 64px 0 56px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 36px;
+      }
+    }
+
+    .atelier-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Bodoni Moda', 'Hahmlet', serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+    }
+
+    .atelier-meta .line {
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Hahmlet', serif;
+      font-size: clamp(34px, 7.5vw, 50px);
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--ivory);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-sage);
+      margin: 0 0 26px;
+      max-width: 520px;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #132018;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-ghost {
+      background: rgba(247, 242, 233, 0.06);
+      color: var(--ivory);
+      border-color: var(--gold-line);
+    }
+
+    /* Framed Atelier Emblem Card */
+    .emblem-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .emblem-card {
+      width: 100%;
+      max-width: 268px;
+      background: var(--ivory);
+      color: var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.36);
+    }
+
+    .emblem-inner {
+      border: 1px solid rgba(201, 168, 106, 0.55);
+      border-radius: 13px;
+      padding: 24px 18px 20px;
+      text-align: center;
+    }
+
+    .emblem-inner svg {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 10px;
+    }
+
+    .emblem-brand {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink-dark);
+      margin: 0 0 4px;
+    }
+
+    .emblem-place {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0 6px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-num {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: 'Hahmlet', serif;
+      font-size: 23px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--ivory);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-sage);
+      margin: 0;
+    }
+
+    /* Collection Selector */
+    .collection-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .collection-tabs {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-line-soft);
+      background: var(--bg-card-dark);
+      color: var(--text-sage);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.98);
+    }
+
+    .tab-btn.active {
+      background: var(--ivory);
+      color: var(--ink-dark);
+      border-color: var(--ivory);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .collection-panel {
+      background: var(--ivory);
+      color: var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .collection-panel {
+        grid-template-columns: 112px 1fr;
+        padding: 28px;
+      }
+    }
+
+    .panel-art {
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      background: var(--bg-atelier);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold-line);
+    }
+
+    .panel-art svg {
+      width: 66px;
+      height: 66px;
+    }
+
+    .panel-body {
+      min-width: 0;
+    }
+
+    .panel-body h3 {
+      font-family: 'Hahmlet', serif;
+      font-size: 21px;
+      margin: 0 0 6px;
+      color: var(--ink-dark);
+    }
+
+    .panel-body p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+      word-break: keep-all;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-chip {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ivory-warm);
+      color: var(--ink-dark);
+      font-weight: 500;
+      border: 1px solid rgba(22, 34, 27, 0.08);
+    }
+
+    /* Price List */
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .price-card {
+      background: var(--ivory);
+      color: var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    }
+
+    .price-inner {
+      border: 1px solid rgba(201, 168, 106, 0.5);
+      border-radius: 13px;
+      padding: 20px 18px 16px;
+    }
+
+    .price-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(22, 34, 27, 0.14);
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .price-head h3 {
+      font-family: 'Hahmlet', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink-dark);
+    }
+
+    .price-head span {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #8C6D32;
+      font-weight: 600;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .price-table th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: left;
+      padding: 6px 0 8px;
+      border-bottom: 1px solid rgba(22, 34, 27, 0.08);
+    }
+
+    .price-table th.num,
+    .price-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-table td {
+      font-size: 15px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(22, 34, 27, 0.08);
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .price-table td.num {
+      font-weight: 700;
+      color: var(--bg-atelier);
+    }
+
+    .price-table tr:last-child td {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .price-note {
+      margin: 12px 2px 0;
+      font-size: 13px;
+      color: var(--text-sage);
+      line-height: 1.5;
+    }
+
+    /* Promises */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .promise-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .promise-card {
+      background: var(--bg-card-dark);
+      border: 1px solid var(--gold-line-soft);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+    }
+
+    .promise-code {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .promise-title {
+      font-family: 'Hahmlet', serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--ivory);
+    }
+
+    .promise-text {
+      font-size: 13px;
+      color: var(--text-sage);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Message & Ribbon Curation */
+    .ribbon-box {
+      background: var(--bg-card-dark);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .ribbon-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ribbon-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-line-soft);
+      background: var(--bg-deep);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .ribbon-chip.selected {
+      background: var(--gold);
+      color: #132018;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .ribbon-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--ivory);
+      color: var(--ink-dark);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid rgba(201, 168, 106, 0.4);
+    }
+
+    .ribbon-text {
+      font-family: 'Hahmlet', serif;
+      font-size: 17px;
+      font-weight: 700;
+      min-width: 0;
+      word-break: keep-all;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .ribbon-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* Info Card */
+    .info-card {
+      background: var(--ivory);
+      color: var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(22, 34, 27, 0.1);
+    }
+
+    .info-row:first-child {
+      padding-top: 0;
+    }
+
+    .info-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .info-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .info-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .info-links .btn {
+      flex: 1 1 180px;
+    }
+
+    .btn-dark {
+      background: var(--bg-atelier);
+      color: var(--ivory);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--ink-dark);
+      border-color: rgba(22, 34, 27, 0.24);
+    }
+
+    /* Sticky Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(13, 28, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--gold-line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .sticky-inner .btn {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="atelier-meta">
+          <span class="line"></span>
+          <span>GUMI · 24H FLOWER ATELIER</span>
+        </div>
+        <h1>탑플라워</h1>
+        <p class="hero-sub">
+          축하·근조·개업·행사 화환 전문, 그리고 마음을 전하는 꽃다발까지.
+          정성껏 제작한 뒤 배송 전 실제 사진을 보여드리고 보내드립니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="tel:0507-1393-0600">전화 상담 · 0507-1393-0600</a>
+          <a class="btn btn-ghost" href="https://map.naver.com/p/search/%ED%83%91%ED%94%8C%EB%9D%BC%EC%9B%8C%20%EA%B5%AC%EB%AF%B8" target="_blank" rel="noopener">네이버 지도 보기</a>
+        </div>
+      </div>
+
+      <div class="emblem-wrap">
+        <div class="emblem-card">
+          <div class="emblem-inner">
+            <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="48" cy="48" r="44" fill="#12251B"/>
+              <circle cx="48" cy="48" r="39" stroke="#C9A86A" stroke-width="1" stroke-opacity="0.6"/>
+              <!-- 3-tier Wreath Stand -->
+              <path d="M35 76L43 34M61 76L53 34" stroke="#C9A86A" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M40 62H56" stroke="#C9A86A" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Top wreath -->
+              <circle cx="48" cy="29" r="12" fill="#E2C78E"/>
+              <circle cx="48" cy="29" r="6" fill="#F7F2E9"/>
+              <!-- Middle wreath -->
+              <circle cx="48" cy="48" r="9.5" fill="#F7F2E9"/>
+              <circle cx="48" cy="48" r="4.5" fill="#C9A86A"/>
+              <!-- Ribbon -->
+              <path d="M42 54L39 69M54 54L57 69" stroke="#EFE7D8" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Leaves -->
+              <path d="M31 32C33 26 39 27 40 33C35 34 32 34 31 32Z" fill="#6D9B7E"/>
+              <path d="M65 32C63 26 57 27 56 33C61 34 64 34 65 32Z" fill="#6D9B7E"/>
+            </svg>
+            <p class="emblem-brand">TOP FLOWER</p>
+            <p class="emblem-place">경북 구미시 봉곡북로 17<br>24시간 연중무휴 · 전국 배달</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="section-head">
+        <span class="section-num">01 · COLLECTION</span>
+        <h2 class="section-title">취급 상품 안내</h2>
+        <p class="section-desc">원하시는 구성을 선택해 자세한 안내를 확인해 보세요.</p>
+      </div>
+
+      <div class="collection-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="celebration">축하 · 결혼화환</button>
+        <button class="tab-btn" type="button" data-tab="condolence">근조화환</button>
+        <button class="tab-btn" type="button" data-tab="opening">개업 · 행사화환</button>
+        <button class="tab-btn" type="button" data-tab="bouquet">꽃다발 · 바구니</button>
+        <button class="tab-btn" type="button" data-tab="delivery">전국 꽃배달</button>
+      </div>
+
+      <div class="collection-panel" id="collection-panel">
+        <div class="panel-art" id="panel-art"></div>
+        <div class="panel-body">
+          <h3 id="panel-title">꽃다발 · 꽃바구니</h3>
+          <p id="panel-desc">기념일, 생일, 프로포즈, 감사 인사 등 소중한 순간에 어울리는 감각적인 생화 꽃다발과 고급 꽃바구니를 원하시는 색감에 맞춰 제작합니다.</p>
+          <div class="tag-list" id="panel-tags">
+            <span class="tag-chip">생화 꽃다발</span>
+            <span class="tag-chip">고급 꽃바구니</span>
+            <span class="tag-chip">톤온톤 맞춤 제작</span>
+            <span class="tag-chip">메시지 카드</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <span class="section-num">02 · PRICE LIST</span>
+        <h2 class="section-title">화환 가격표</h2>
+        <p class="section-desc">TOP FLOWER · 축하 · 근조 화환 전문 · 전국 화환 전문 배송</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-inner">
+            <div class="price-head">
+              <h3>축하화환</h3>
+              <span>CELEBRATION</span>
+            </div>
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>상품</th>
+                  <th class="num">가격</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>3단 기본형</td><td class="num">60,000원</td></tr>
+                <tr><td>3단 고급형</td><td class="num">70,000원</td></tr>
+                <tr><td>3단 프리미엄</td><td class="num">120,000원</td></tr>
+                <tr><td>4단</td><td class="num">150,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-inner">
+            <div class="price-head">
+              <h3>근조화환</h3>
+              <span>CONDOLENCE</span>
+            </div>
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>상품</th>
+                  <th class="num">가격</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>3단 기본형</td><td class="num">60,000원</td></tr>
+                <tr><td>3단 고급형</td><td class="num">70,000원</td></tr>
+                <tr><td>3단 프리미엄</td><td class="num">120,000원</td></tr>
+                <tr><td>4단</td><td class="num">150,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="price-card" style="grid-column: 1 / -1;">
+          <div class="price-inner">
+            <div class="price-head">
+              <h3>꽃다발 · 꽃바구니</h3>
+              <span>BOUQUET &amp; BASKET</span>
+            </div>
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>상품</th>
+                  <th class="num">가격</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>생화 꽃다발 (맞춤 제작)</td><td class="num">50,000원 ~ 100,000원</td></tr>
+                <tr><td>꽃바구니 (리본 문구 가능)</td><td class="num">70,000원 ~ 150,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <p class="price-note">※ 배송비 및 실제 꽃 구성에 따라 조정 가능.</p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <span class="section-num">03 · ATELIER PROMISE</span>
+        <h2 class="section-title">탑플라워의 약속</h2>
+        <p class="section-desc">보내시는 분의 마음이 온전히 닿도록, 제작부터 배송까지 직접 챙깁니다.</p>
+      </div>
+
+      <div class="promise-grid">
+        <div class="promise-card">
+          <div class="promise-code">I. PHOTO CHECK</div>
+          <p class="promise-title">배송 전 실물 사진 확인</p>
+          <p class="promise-text">꽃다발과 화환 제작을 마친 뒤 실제 완성 사진을 먼저 확인시켜 드리고 출고합니다.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-code">II. 24 HOURS</div>
+          <p class="promise-title">24시간 연중무휴 상담</p>
+          <p class="promise-text">이른 아침 행사나 늦은 밤 급한 주문도 시간 관계없이 언제든 편하게 문의하실 수 있습니다.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-code">III. NATIONWIDE</div>
+          <p class="promise-title">구미 &amp; 전국 빠른 배송</p>
+          <p class="promise-text">구미 지역 신속 직배송은 물론 전국 어디든 약속된 시간에 맞춰 안전하게 전달합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <span class="section-num">04 · MESSAGE &amp; RIBBON</span>
+        <h2 class="section-title">자주 쓰는 리본 · 카드 문구</h2>
+        <p class="section-desc">리본 문구는 화환·꽃바구니에 들어가며, 상황에 맞는 문구를 길게 눌러 복사해 보세요.</p>
+      </div>
+
+      <div class="ribbon-box">
+        <div class="ribbon-chips" id="ribbon-chips">
+          <button class="ribbon-chip selected" type="button" data-text="축 발전 (祝 發展)">개업 · 축 발전</button>
+          <button class="ribbon-chip" type="button" data-text="삼가 故人의 冥福을 빕니다 (謹弔)">근조 · 謹弔</button>
+          <button class="ribbon-chip" type="button" data-text="축 결혼 (祝 結婚)">결혼 · 축 결혼</button>
+          <button class="ribbon-chip" type="button" data-text="축 영전 (祝 榮轉)">승진 · 축 영전</button>
+          <button class="ribbon-chip" type="button" data-text="늘 감사하고 사랑합니다">꽃바구니 · 감사</button>
+          <button class="ribbon-chip" type="button" data-text="생일을 진심으로 축하합니다">꽃바구니 · 생일</button>
+        </div>
+
+        <div class="ribbon-preview">
+          <span class="ribbon-text" id="ribbon-text">축 발전 (祝 發展)</span>
+          <span class="ribbon-hint">길게 눌러 복사</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <span class="section-num">05 · VISIT &amp; CONTACT</span>
+        <h2 class="section-title">오시는 길 및 이용 안내</h2>
+        <p class="section-desc">매장 방문 픽업과 전화 예약 모두 가능합니다.</p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-row">
+          <span class="info-label">매장 주소</span>
+          <span class="info-val">경북 구미시 봉곡북로 17 (탑플라워)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">전화 상담 · 주문</span>
+          <span class="info-val">0507-1393-0600 (24시간 · 연중무휴)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">이용 편의</span>
+          <span class="info-val">배달 · 예약 · 간편결제 · 가게 옆 라인 무료 주차</span>
+        </div>
+
+        <div class="info-links">
+          <a class="btn btn-dark" href="tel:0507-1393-0600">전화 바로 걸기</a>
+          <a class="btn btn-outline-dark" href="https://map.naver.com/p/search/%ED%83%91%ED%94%8C%EB%9D%BC%EC%9B%8C%20%EA%B5%AC%EB%AF%B8" target="_blank" rel="noopener">네이버 지도로 길찾기</a>
+          <a class="btn btn-outline-dark" href="https://www.instagram.com/kim_zeroze/" target="_blank" rel="noopener">인스타그램 @kim_zeroze</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn btn-gold" href="tel:0507-1393-0600">24시간 전화 주문</a>
+      <a class="btn btn-ghost" href="https://map.naver.com/p/search/%ED%83%91%ED%94%8C%EB%9D%BC%EC%9B%8C%20%EA%B5%AC%EB%AF%B8" target="_blank" rel="noopener">매장 위치 보기</a>
+    </div>
+  </div>
+
+  <script>
+    const svgs = {
+      bouquet: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 33L32 54L42 33H22Z" fill="#EFE7D8"/><path d="M26 33L32 54L38 33" stroke="#C9A86A" stroke-width="1.4"/><circle cx="32" cy="21" r="7" fill="#E2C78E"/><circle cx="24" cy="27" r="5.5" fill="#F7F2E9"/><circle cx="40" cy="27" r="5.5" fill="#C9A86A"/><circle cx="32" cy="28" r="5" fill="#F7F2E9"/></svg>`,
+      celebration: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 52L28 24M42 52L36 24" stroke="#C9A86A" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="20" r="10" fill="#E2C78E"/><circle cx="32" cy="20" r="5" fill="#F7F2E9"/><circle cx="32" cy="35" r="7" fill="#F7F2E9"/></svg>`,
+      condolence: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 52L29 22M41 52L35 22" stroke="#C3D0C7" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="20" r="10" fill="#F7F2E9"/><circle cx="32" cy="20" r="4.5" fill="#C9A86A"/><circle cx="32" cy="35" r="6.5" fill="#EFE7D8"/></svg>`,
+      opening: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 38H41L38 52H26L23 38Z" fill="#C9A86A"/><path d="M32 38V16" stroke="#F7F2E9" stroke-width="2"/><path d="M32 26C25 26 21 21 21 15C27 15 32 20 32 26Z" fill="#6D9B7E"/><path d="M32 26C39 26 43 21 43 15C37 15 32 20 32 26Z" fill="#E2C78E"/></svg>`,
+      delivery: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="20" stroke="#C9A86A" stroke-width="1.8"/><path d="M14 32H50M32 12C38 18 38 46 32 52M32 12C26 18 26 46 32 52" stroke="#F7F2E9" stroke-width="1.5"/></svg>`
+    };
+
+    const collections = {
+      bouquet: {
+        title: '꽃다발 · 꽃바구니',
+        desc: '기념일, 생일, 프로포즈, 감사 인사 등 소중한 순간에 어울리는 감각적인 생화 꽃다발과 고급 꽃바구니를 원하시는 색감에 맞춰 제작합니다.',
+        tags: ['생화 꽃다발', '고급 꽃바구니', '톤온톤 맞춤 제작', '메시지 카드']
+      },
+      celebration: {
+        title: '축하 · 결혼화환',
+        desc: '결혼식장, 승진, 취임, 기념일 등 기쁜 날에 어울리는 풍성한 3단 축하화환과 품격 있는 오브제 화환을 맞춤 제작합니다.',
+        tags: ['3단 축하화환', '결혼식 화환', '리본 문구 맞춤', '당일 빠른 배송']
+      },
+      condolence: {
+        title: '근조화환',
+        desc: '장례식장 조문 시 품격 있고 정갈한 근조화환을 신속하게 제작하여 배송 전 실제 사진 확인 후 보내드립니다.',
+        tags: ['3단 근조화환', '24시간 긴급 접수', '장례식장 직배송', '배송 전 사진 확인']
+      },
+      opening: {
+        title: '개업 · 행사화환',
+        desc: '매장 오픈, 이전, 준공식, 각종 기념 행사에 시선을 사로잡는 개업화환과 고급 관엽·화분을 준비해 드립니다.',
+        tags: ['개업화환', '행사화환', '관엽·화분', '간편결제 가능']
+      },
+      delivery: {
+        title: '전국 꽃배달',
+        desc: '구미 전 지역은 물론 전국 어디든 원하는 날짜와 시간에 맞춰 안전하게 화환과 꽃 선물을 배달해 드립니다.',
+        tags: ['구미 빠른 배송', '전국 화환 네트워크', '예약 주문', '가게 옆 무료 주차']
+      }
+    };
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panelArt = document.getElementById('panel-art');
+    const panelTitle = document.getElementById('panel-title');
+    const panelDesc = document.getElementById('panel-desc');
+    const panelTags = document.getElementById('panel-tags');
+
+    function renderCollection(key) {
+      const data = collections[key];
+      panelArt.innerHTML = svgs[key];
+      panelTitle.textContent = data.title;
+      panelDesc.textContent = data.desc;
+      panelTags.innerHTML = data.tags.map(t => `<span class="tag-chip">${t}</span>`).join('');
+    }
+
+    renderCollection('celebration');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCollection(btn.dataset.tab);
+      });
+    });
+
+    const ribbonChips = document.querySelectorAll('.ribbon-chip');
+    const ribbonText = document.getElementById('ribbon-text');
+
+    ribbonChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        ribbonChips.forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        ribbonText.textContent = chip.dataset.text;
+      });
+    });
+  </script>
+</body>
+</html>
